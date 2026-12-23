@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramos Madeireira LTD — Móveis em Madeira Maciça | Balsas - MA</title>
+  <meta
+    name="description"
+    content="Ramos Madeireira LTD em Balsas - MA. Mesas dobráveis, conjuntos fixos, cadeiras, banquetas e móveis de jardim em madeira maciça direto da fábrica. Peça seu orçamento pelo WhatsApp."
+  />
+  <meta name="theme-color" content="#231a14" />
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Ramos Madeireira LTD — Móveis em Madeira Maciça" />
+  <meta property="og:description" content="Mesas, cadeiras, conjuntos dobráveis e linha fixa direto da fábrica em Balsas - MA. Monte seu orçamento e finalize pelo WhatsApp." />
+  <meta property="og:image" content="assets/images/logo.jpg" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Info Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>Balsas - MA • Fabricação própria em madeira maciça</span>
+      <span class="dot" aria-hidden="true">|</span>
+      <span>Envio para todo o Brasil com Nota Fiscal</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" id="brandSecretTrigger" aria-label="Ramos Madeireira LTD - Início">
+        <img src="assets/images/logo.jpg" alt="Logo Ramos Madeireira LTD" class="brand-logo" width="48" height="48" />
+        <div class="brand-text">
+          <span class="brand-name">RAMOS</span>
+          <span class="brand-sub">MADEIREIRA LTD</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#personalizados">Personalizados</a>
+        <a href="#como-funciona">Como pedir</a>
+        <a href="#sobre">Endereço &amp; Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-icon-search" id="quickSearchBtn" aria-label="Buscar no catálogo">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+
+        <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Abrir carrinho de orçamento">
+          <span class="cart-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <span class="cart-badge" id="headerCartBadge" hidden>0</span>
+          </span>
+          <span class="cart-trigger-label">Orçamento</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section com foto real limpa ao fundo -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img
+          src="assets/images/products/p17.jpg"
+          alt=""
+          class="hero-bg-img"
+          fetchpriority="high"
+        />
+        <div class="hero-bg-overlay"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <p class="hero-kicker">Fábrica em Balsas - MA • 100% Madeira Maciça</p>
+          <h1 class="hero-title">
+            Móveis em madeira maciça direto da fábrica.
+          </h1>
+          <p class="hero-subtitle">
+            Mesas dobráveis, conjuntos fixos, cadeiras e banquetas para sua casa, bar ou restaurante. Escolha os itens no catálogo abaixo e envie seu pedido direto no WhatsApp.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#catalogo" class="btn btn-primary btn-lg">
+              Ver Catálogo
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </a>
+            <button type="button" class="btn btn-outline-light btn-lg" id="heroWhatsappBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.72 1.46h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43Zm-8.47 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.88 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+              Falar no WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section — logo abaixo do Hero -->
+    <section class="catalog-section" id="catalogo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Catálogo de Móveis</h2>
+            <p class="section-sub">Selecione os modelos desejados e monte sua lista de orçamento sem cadastro.</p>
+          </div>
+        </div>
+
+        <!-- Filter & Search Toolbar -->
+        <div class="catalog-toolbar">
+          <div class="search-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Buscar por modelo, medida ou cor (ex: mesa 70x70, bistrô, preto)..."
+              autocomplete="off"
+              aria-label="Buscar no catálogo"
+            />
+            <button type="button" class="clear-search" id="clearSearchBtn" aria-label="Limpar busca" hidden>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+
+          <div class="toolbar-controls">
+            <label class="toggle-chip" for="promoOnlyToggle">
+              <input type="checkbox" id="promoOnlyToggle" />
+              <span>Em Promoção</span>
+            </label>
+
+            <div class="sort-wrap">
+              <label for="sortSelect" class="sr-only">Ordenar produtos</label>
+              <select id="sortSelect" class="sort-select">
+                <option value="featured">Destaques</option>
+                <option value="price-asc">Menor preço</option>
+                <option value="price-desc">Maior preço</option>
+                <option value="discount">Maior desconto</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Pills com rolagem, arraste e setas -->
+        <div class="category-scroll-wrap" id="categoryScrollWrap">
+          <button
+            type="button"
+            class="cat-scroll-btn prev"
+            id="catScrollPrev"
+            aria-label="Ver categorias anteriores"
+            hidden
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+
+          <div class="category-pills" id="categoryPills" role="tablist" aria-label="Categorias de móveis">
+            <!-- Renderizado via JS -->
+          </div>
+
+          <button
+            type="button"
+            class="cat-scroll-btn next"
+            id="catScrollNext"
+            aria-label="Ver mais categorias"
+            hidden
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <!-- Results Counter -->
+        <div class="results-bar">
+          <p id="resultsCount">Carregando catálogo...</p>
+          <button type="button" class="btn-link" id="resetFiltersBtn" hidden>Limpar filtros</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <h3>Nenhum móvel encontrado</h3>
+          <p>Tente outro termo na busca ou limpe os filtros para ver todo o catálogo.</p>
+          <button type="button" class="btn btn-primary" id="emptyResetBtn">Ver todos os móveis</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip — abaixo do catálogo para não atrasar os produtos -->
+    <section class="trust-strip" aria-label="Diferenciais da Ramos Madeireira">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h3>100% Madeira Maciça</h3>
+            <p>Acabamento em verniz resistente para uso diário.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
+          </div>
+          <div>
+            <h3>Direto da Fábrica</h3>
+            <p>Atendemos varejo, bares, restaurantes e eventos.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+          </div>
+          <div>
+            <h3>Envio para Todo o Brasil</h3>
+            <p>Despacho com Nota Fiscal em PDF e rastreio.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          </div>
+          <div>
+            <h3>Atendimento no WhatsApp</h3>
+            <p>Sem burocracia: monte a lista e fale direto conosco.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B2B & Personalized Banner -->
+    <section class="b2b-section" id="personalizados">
+      <div class="container b2b-grid">
+        <div class="b2b-media">
+          <div class="b2b-img-primary">
+            <img
+              src="assets/images/products/p14.jpg"
+              alt="Conjunto bistrô em madeira maciça com duas banquetas estofadas"
+              loading="lazy"
+            />
+          </div>
+          <div class="b2b-img-stack">
+            <img
+              src="assets/images/products/p02.jpg"
+              alt="Conjunto mesa dobrável 70x70 com 4 cadeiras em verniz"
+              loading="lazy"
+            />
+            <img
+              src="assets/images/products/p43.jpg"
+              alt="Mesas personalizadas com marca em área externa"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="b2b-content">
+          <p class="section-label light">Atacado &amp; Personalizados</p>
+          <h2 class="section-title light">Móveis sob encomenda com a marca do seu negócio</h2>
+          <p>
+            Vai montar ou renovar seu bar, restaurante, lanchonete, churrascaria ou distribuidora? Fabricamos em quantidade e fazemos a gravação da <strong>logo da sua empresa</strong> nas mesas e cadeiras.
+          </p>
+          <ul class="b2b-list">
+            <li>Preços especiais para pedidos em quantidade</li>
+            <li>Personalização com a logo do seu estabelecimento</li>
+            <li>Estrutura reforçada para movimento diário intenso</li>
+            <li>Entrega em qualquer cidade do Brasil</li>
+          </ul>
+          <div class="b2b-actions">
+            <button type="button" class="btn btn-primary" id="addCustomToCartBtn">
+              + Adicionar Personalizado ao Orçamento
+            </button>
+            <button type="button" class="btn btn-outline-light" id="b2bWhatsappBtn">
+              Falar com a Fábrica
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="steps-section" id="como-funciona">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Como pedir seu orçamento</h2>
+            <p class="section-sub">Rápido e sem precisar criar conta no site.</p>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Escolha os móveis</h3>
+            <p>Selecione os modelos, confira as medidas e escolha o acabamento (Verniz ou Preto).</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Monte sua lista</h3>
+            <p>Adicione as quantidades no carrinho de orçamento. Nada é cobrado aqui no site.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Finalize pelo WhatsApp</h3>
+            <p>Clique em enviar: seu pedido já abre formatado no nosso WhatsApp para cálculo de frete e prazo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="sobre">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="assets/images/logo.jpg" alt="Logo Ramos Madeireira LTD" class="brand-logo" width="50" height="50" />
+          <div class="brand-text">
+            <span class="brand-name">RAMOS</span>
+            <span class="brand-sub">MADEIREIRA LTD</span>
+          </div>
+        </div>
+        <p class="footer-about">
+          Fabricação própria de móveis em madeira maciça com acabamento em verniz. Atendemos clientes residenciais, bares, restaurantes e eventos com envio para todo o Brasil.
+        </p>
+        <address class="footer-address">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <strong>Endereço da Loja / Fábrica:</strong><br />
+            Rua Dezesseis, nº 231 - São Félix<br />
+            Balsas, Maranhão — CEP 65800-000
+          </div>
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categorias</h4>
+        <ul>
+          <li><a href="#catalogo" data-footer-cat="linha-fixa">Linha Fixa Premium</a></li>
+          <li><a href="#catalogo" data-footer-cat="conjuntos-dobraveis">Conjuntos Dobráveis</a></li>
+          <li><a href="#catalogo" data-footer-cat="mesas">Mesas Avulsas</a></li>
+          <li><a href="#catalogo" data-footer-cat="cadeiras-banquetas">Cadeiras &amp; Banquetas</a></li>
+          <li><a href="#catalogo" data-footer-cat="jardim-lazer">Jardim &amp; Lazer</a></li>
+          <li><a href="#catalogo" data-footer-cat="infantil">Linha Infantil</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Atendimento &amp; Vendas</h4>
+        <p>Orçamentos, frete e pedidos direto pelo nosso WhatsApp:</p>
+        <p class="footer-phone">(98) 8840-7205</p>
+        <p class="footer-meta">Envio para todo o Brasil • Nota Fiscal em PDF • Rastreio</p>
+        <button type="button" class="btn btn-whatsapp btn-sm" id="footerWhatsappBtn">
+          Chamar no WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span id="footerSecretTrigger">&copy; <span id="currentYear"></span> Ramos Madeireira LTD — Rua Dezesseis, nº 231, São Félix, Balsas - MA.</span>
+        <span>Preços sujeitos à confirmação no orçamento via WhatsApp.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Floating Cart Bar -->
+  <div class="mobile-cart-bar" id="mobileCartBar" hidden>
+    <button type="button" class="mobile-cart-bar-btn" id="mobileCartBarBtn">
+      <div class="mcb-left">
+        <span class="mcb-count" id="mobileCartCount">0 itens</span>
+        <strong class="mcb-total" id="mobileCartTotal">R$ 0,00</strong>
+      </div>
+      <span class="mcb-cta">
+        Ver Orçamento
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </span>
+    </button>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="productModalBackdrop" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Fechar detalhes">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div class="modal-body" id="modalContent">
+        <!-- Renderizado via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart / Budget Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden aria-hidden="true">
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+      <div class="drawer-header">
+        <div>
+          <h2 id="cartDrawerTitle">Seu Orçamento</h2>
+          <p class="drawer-subtitle">Sem login • Finalize direto no WhatsApp</p>
+        </div>
+        <button type="button" class="modal-close static" id="closeCartBtn" aria-label="Fechar carrinho">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer-body" id="cartBody">
+        <!-- Itens do carrinho -->
+        <div class="cart-items" id="cartItemsList"></div>
+
+        <!-- Estado vazio -->
+        <div class="cart-empty" id="cartEmptyState" hidden>
+          <h3>Seu orçamento está vazio</h3>
+          <p>Adicione mesas, cadeiras ou conjuntos do catálogo para montar sua lista e enviar no WhatsApp.</p>
+          <button type="button" class="btn btn-primary" id="cartBrowseBtn">Ver Catálogo</button>
+        </div>
+
+        <!-- Formulário de Dados do Cliente -->
+        <form class="checkout-form" id="checkoutForm" hidden>
+          <div class="form-divider">
+            <span>Seus dados para o orçamento</span>
+          </div>
+
+          <div class="form-group">
+            <label for="customerName">Seu nome *</label>
+            <input type="text" id="customerName" required placeholder="Ex: João Silva" autocomplete="name" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="customerCity">Cidade / UF ou CEP *</label>
+              <input type="text" id="customerCity" required placeholder="Ex: Balsas - MA ou 65800-000" />
+            </div>
+            <div class="form-group">
+              <label for="customerUsage">Tipo de uso</label>
+              <select id="customerUsage">
+                <option value="Residencial / Casa">Residencial / Casa</option>
+                <option value="Comercial (Bar / Restaurante)">Comercial (Bar / Restaurante)</option>
+                <option value="Eventos / Locação">Eventos / Locação</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="customerNotes">Observações (opcional)</label>
+            <textarea
+              id="customerNotes"
+              rows="2"
+              placeholder="Ex: Gostaria de saber o prazo de entrega ou personalizar com minha logo..."
+            ></textarea>
+          </div>
+        </form>
+      </div>
+
+      <div class="drawer-footer" id="cartFooter" hidden>
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Total de itens</span>
+            <strong id="cartTotalItems">0</strong>
+          </div>
+          <div class="summary-row total">
+            <span>Estimativa dos itens</span>
+            <strong id="cartSubtotal">R$ 0,00</strong>
+          </div>
+          <p class="summary-note" id="cartOnRequestNote" hidden>
+            * Inclui item(ns) sob consulta que serão cotados no WhatsApp.
+          </p>
+        </div>
+
+        <button type="button" class="btn btn-whatsapp btn-block btn-lg" id="sendWhatsappBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.72 1.46h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43Zm-8.47 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.88 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+          Enviar Orçamento no WhatsApp
+        </button>
+
+        <div class="drawer-footer-actions">
+          <button type="button" class="btn-link" id="copySummaryBtn">Copiar resumo</button>
+          <button type="button" class="btn-link danger" id="clearCartBtn">Limpar lista</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== ACESSO OCULTO DO DONO (LOGIN) ==================== -->
+  <div class="modal-backdrop" id="adminLoginBackdrop" hidden aria-hidden="true">
+    <div class="modal-dialog admin-login-dialog" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+      <button type="button" class="modal-close" id="closeAdminLoginBtn" aria-label="Fechar login">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div class="admin-login-body">
+        <div class="admin-login-header">
+          <img src="assets/images/logo.jpg" alt="Ramos Madeireira" width="44" height="44" class="brand-logo" />
+          <div>
+            <h2 id="adminLoginTitle">Área Restrita</h2>
+            <p>Acesso exclusivo para gerenciamento do catálogo.</p>
+          </div>
+        </div>
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="adminUser">Usuário</label>
+            <input type="text" id="adminUser" required autocomplete="username" placeholder="Usuário" />
+          </div>
+          <div class="form-group">
+            <label for="adminPass">Senha</label>
+            <input type="password" id="adminPass" required autocomplete="current-password" placeholder="Senha" />
+          </div>
+          <p class="admin-error" id="adminLoginError" hidden>Usuário ou senha incorretos.</p>
+          <button type="submit" class="btn btn-primary btn-block" id="adminLoginSubmitBtn">Entrar no Painel</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAINEL ADMINISTRATIVO DO DONO ==================== -->
+  <div class="modal-backdrop" id="adminPanelBackdrop" hidden aria-hidden="true">
+    <div class="modal-dialog admin-panel-dialog" role="dialog" aria-modal="true" aria-labelledby="adminPanelTitle">
+      <div class="admin-panel-header">
+        <div>
+          <div class="admin-title-row">
+            <h2 id="adminPanelTitle">Gestão do Catálogo — Ramos Madeireira</h2>
+            <span class="cloud-status-pill" id="adminCloudStatusPill" title="Status do banco de dados">
+              <span class="status-dot"></span>
+              <span id="adminCloudStatusText">Verificando banco...</span>
+            </span>
+          </div>
+          <p class="admin-panel-sub">Cadastre novos móveis, controle preços, promoções e imagens.</p>
+        </div>
+        <div class="admin-panel-header-actions">
+          <button type="button" class="btn btn-sm btn-outline-dark" id="adminLogoutBtn">Sair</button>
+          <button type="button" class="modal-close static" id="closeAdminPanelBtn" aria-label="Fechar painel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" data-admin-tab="products">Produtos &amp; Preços</button>
+        <button type="button" class="admin-tab" data-admin-tab="form" id="adminFormTabBtn">+ Novo Produto</button>
+        <button type="button" class="admin-tab" data-admin-tab="settings">Banco &amp; Senha</button>
+      </div>
+
+      <div class="admin-panel-body">
+        <!-- Aba 1: Lista de Produtos + Controle Rápido de Preços e Promoções -->
+        <div class="admin-tab-pane active" id="adminTabProducts">
+          <div class="admin-toolbar">
+            <input
+              type="search"
+              id="adminSearchInput"
+              class="admin-search-input"
+              placeholder="Buscar produto para editar preço ou promoção..."
+            />
+            <select id="adminCategoryFilter" class="admin-select">
+              <!-- Preenchido via JS -->
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="adminNewProductQuickBtn">+ Adicionar Item</button>
+          </div>
+
+          <div class="admin-products-list" id="adminProductsList">
+            <!-- Renderizado via JS -->
+          </div>
+        </div>
+
+        <!-- Aba 2: Cadastro / Edição Completa de Produto -->
+        <div class="admin-tab-pane" id="adminTabForm" hidden>
+          <form id="adminProductForm" class="admin-form">
+            <input type="hidden" id="prodEditId" />
+
+            <div class="admin-form-banner" id="adminFormModeBanner">
+              <strong id="adminFormHeading">Cadastrar Novo Móvel no Catálogo</strong>
+              <button type="button" class="btn-link" id="adminCancelEditBtn" hidden>Cancelar edição</button>
+            </div>
+
+            <div class="admin-form-grid">
+              <div class="form-group span-2">
+                <label for="prodName">Nome do Produto *</label>
+                <input type="text" id="prodName" required placeholder="Ex: Conj. Mesa Dobrável 70x70 c/ 4 Cadeiras" />
+              </div>
+
+              <div class="form-group">
+                <label for="prodCategory">Categoria *</label>
+                <select id="prodCategory" required></select>
+              </div>
+
+              <div class="form-group">
+                <label for="prodBadge">Selo / Destaque (opcional)</label>
+                <input type="text" id="prodBadge" list="badgeSuggestions" placeholder="Ex: Promoção, Mais Vendido, Lançamento" />
+                <datalist id="badgeSuggestions">
+                  <option value="Promoção"></option>
+                  <option value="Oferta Especial"></option>
+                  <option value="Mais Vendido"></option>
+                  <option value="Linha Premium"></option>
+                  <option value="Lançamento"></option>
+                  <option value="Sob Encomenda"></option>
+                </datalist>
+              </div>
+
+              <div class="form-group">
+                <label for="prodPrice">Preço Atual (R$) *</label>
+                <input type="number" id="prodPrice" step="0.01" min="0" placeholder="Ex: 249.90" />
+              </div>
+
+              <div class="form-group">
+                <label for="prodOldPrice">Preço Anterior "De:" (para promoção)</label>
+                <input type="number" id="prodOldPrice" step="0.01" min="0" placeholder="Deixe vazio se não estiver em promoção" />
+                <small class="form-hint" id="prodDiscountPreview"></small>
+              </div>
+
+              <div class="form-group admin-checkboxes span-2">
+                <label class="admin-check">
+                  <input type="checkbox" id="prodOnRequest" />
+                  <span>Sob Consulta (oculta preço fixo)</span>
+                </label>
+                <label class="admin-check">
+                  <input type="checkbox" id="prodFeatured" />
+                  <span>Exibir nos destaques do catálogo</span>
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label for="prodMaterial">Material *</label>
+                <input type="text" id="prodMaterial" required placeholder="Ex: 100% Madeira Maciça" value="100% Madeira Maciça" />
+              </div>
+
+              <div class="form-group">
+                <label for="prodDimensions">Dimensões / Modelo *</label>
+                <input type="text" id="prodDimensions" required placeholder="Ex: Mesa 70 × 70 cm + 4 Cadeiras" />
+              </div>
+
+              <div class="form-group span-2">
+                <label for="prodCapacity">Diferencial / Capacidade *</label>
+                <input type="text" id="prodCapacity" required placeholder="Ex: Suporta até 160 kg / Dobrável e empilhável" />
+              </div>
+
+              <div class="form-group span-2">
+                <label for="prodDescription">Descrição Completa *</label>
+                <textarea id="prodDescription" rows="3" required placeholder="Descreva os detalhes, acabamento e usos ideais do móvel..."></textarea>
+              </div>
+            </div>
+
+            <!-- Variantes / Cores e Fotos -->
+            <div class="admin-section-box" id="variantsSectionBox">
+              <div class="admin-section-head">
+                <div>
+                  <h3>Cores / Acabamentos e Foto Principal *</h3>
+                  <p>Adicione pelo menos uma cor com a imagem do produto (upload direto do celular ou PC).</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-dark" id="addVariantRowBtn">+ Adicionar Cor</button>
+              </div>
+              <div id="variantsEditorList" class="variants-editor-list">
+                <!-- Linhas de variantes renderizadas via JS -->
+              </div>
+            </div>
+
+            <!-- Galeria de Fotos Extras -->
+            <div class="admin-section-box">
+              <div class="admin-section-head">
+                <div>
+                  <h3>Galeria de Fotos Extras (opcional)</h3>
+                  <p>Envie mais ângulos do produto para aparecerem nos detalhes.</p>
+                </div>
+                <label class="btn btn-sm btn-outline-dark upload-label-btn">
+                  + Enviar Fotos
+                  <input type="file" id="galleryUploadInput" accept="image/*" multiple hidden />
+                </label>
+              </div>
+              <div id="galleryEditorPreview" class="gallery-editor-preview">
+                <!-- Miniaturas da galeria -->
+              </div>
+            </div>
+
+            <div class="admin-form-footer">
+              <button type="submit" class="btn btn-primary btn-lg" id="adminSaveProductBtn">Salvar no Catálogo</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Aba 3: Banco de Dados, Backup e Senha -->
+        <div class="admin-tab-pane" id="adminTabSettings" hidden>
+          <div class="admin-section-box cloud-sync-box" id="cloudSyncBox">
+            <div class="admin-section-head">
+              <div>
+                <h3 id="cloudSyncHeading">Sincronização na Nuvem (Vercel)</h3>
+                <p id="cloudSyncDesc" class="admin-help-text">
+                  Verificando conexão com a API serverless...
+                </p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="syncLocalToCloudBtn" hidden>
+                Sincronizar Catálogo p/ Nuvem
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-settings-grid">
+            <div class="admin-section-box">
+              <h3>Banco de Dados &amp; Backup</h3>
+              <p class="admin-help-text">
+                Com o banco na nuvem ativo na Vercel, qualquer item salvo aparece automaticamente para todos os clientes. Você também pode exportar backups ou gerar o <code>catalog.js</code> estático abaixo.
+              </p>
+              <div class="admin-btn-stack">
+                <button type="button" class="btn btn-primary btn-sm" id="exportCatalogJsBtn">Baixar catalog.js atualizado (estático)</button>
+                <button type="button" class="btn btn-outline-dark btn-sm" id="exportBackupJsonBtn">Exportar Backup (.json)</button>
+                <label class="btn btn-outline-dark btn-sm upload-label-btn">
+                  Importar Backup (.json)
+                  <input type="file" id="importBackupJsonInput" accept="application/json" hidden />
+                </label>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="resetCatalogDefaultBtn">Restaurar Catálogo Padrão</button>
+              </div>
+            </div>
+
+            <div class="admin-section-box">
+              <h3>Alterar Acesso do Dono</h3>
+              <p class="admin-help-text">
+                Defina um novo usuário e senha para proteger este painel.
+              </p>
+              <form id="adminChangePassForm">
+                <div class="form-group">
+                  <label for="newAdminUser">Usuário</label>
+                  <input type="text" id="newAdminUser" required placeholder="Ex: ramos" value="ramos" />
+                </div>
+                <div class="form-group">
+                  <label for="newAdminPass">Nova Senha</label>
+                  <input type="password" id="newAdminPass" required minlength="4" placeholder="Mínimo 4 caracteres" />
+                </div>
+                <div class="form-group">
+                  <label for="confirmAdminPass">Confirmar Nova Senha</label>
+                  <input type="password" id="confirmAdminPass" required minlength="4" placeholder="Repita a nova senha" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Atualizar Login e Senha</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

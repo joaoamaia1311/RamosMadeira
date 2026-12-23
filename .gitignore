@@ -1,0 +1,15 @@
+# Dependências e ambiente Vercel
+node_modules/
+.vercel/
+.env
+.env.*
+!.env.example
+
+# Arquivos brutos de briefing (PDF > 100MB excede o limite do GitHub)
+*.pdf
+WhatsApp Image*.jpeg
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

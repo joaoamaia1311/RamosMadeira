@@ -1,0 +1,641 @@
+/**
+ * Configurações da Ramos Madeireira LTD e Catálogo de Produtos
+ * -------------------------------------------------------------
+ * IMPORTANTE: Altere o campo `whatsappNumber` abaixo para o número
+ * oficial de WhatsApp da empresa no formato internacional:
+ * DDI (55) + DDD + Número (apenas dígitos). Ex: "5511999999999"
+ */
+
+export const STORE_CONFIG = {
+  companyName: "Ramos Madeireira LTD",
+  shortName: "RAMOS",
+  subtitle: "MADEIREIRA LTD",
+  whatsappNumber: "559888407205",
+  whatsappDisplay: "(98) 8840-7205",
+  address: "Rua Dezesseis, nº 231 - São Félix, Balsas - MA, 65800-000",
+  addressShort: "Balsas - MA • São Félix",
+  tagline: "Móveis em Madeira Maciça Direto da Fábrica",
+  shippingNote: "Envio para todo o Brasil • Nota Fiscal em PDF • Código de Rastreio",
+};
+
+export const CATEGORIES = [
+  { id: "todos", label: "Todos os Móveis" },
+  { id: "conjuntos-dobraveis", label: "Conjuntos Dobráveis" },
+  { id: "linha-fixa", label: "Linha Fixa Premium" },
+  { id: "mesas", label: "Mesas Avulsas" },
+  { id: "cadeiras-banquetas", label: "Cadeiras & Banquetas" },
+  { id: "jardim-lazer", label: "Jardim & Lazer" },
+  { id: "infantil", label: "Linha Infantil" },
+  { id: "personalizados", label: "Personalizados" },
+];
+
+export const PRODUCTS = [
+  // ==================== LINHA FIXA PREMIUM ====================
+  {
+    id: "conj-fixo-premium-70x70-4c",
+    name: "Conjunto Fixo Premium Mesa 70x70 c/ 4 Cadeiras Estofadas",
+    category: "linha-fixa",
+    categoryLabel: "Linha Fixa Premium",
+    price: 299.9,
+    oldPrice: null,
+    badge: "Destaque B2B",
+    featured: true,
+    material: "100% Madeira Maciça",
+    dimensions: "Mesa 70 × 70 cm",
+    capacity: "Suporta até 160 kg",
+    description:
+      "Ideal para restaurantes, bares, lanchonetes e área gourmet. Estrutura fixa reforçada em 100% madeira maciça com acabamento em verniz nobre e 4 cadeiras com assento estofado de fácil limpeza.",
+    variants: [
+      { label: "Verniz Mel / Estofado Preto", colorHex: "#A4622A", image: "assets/images/products/p19.jpg" },
+    ],
+    gallery: [
+      "assets/images/products/p19.jpg",
+      "assets/images/products/p21.jpg",
+      "assets/images/products/p20.jpg",
+    ],
+  },
+  {
+    id: "conj-bistro-fixo-premium-2b",
+    name: "Conjunto Bistrô Fixo Premium — Mesa c/ 2 Banquetas Estofadas",
+    category: "linha-fixa",
+    categoryLabel: "Linha Fixa Premium",
+    price: 199.9,
+    oldPrice: 549.9,
+    badge: "Oferta Especial",
+    featured: true,
+    material: "100% Madeira Maciça",
+    dimensions: "Mesa Bistrô Alta + 2 Banquetas",
+    capacity: "Suporta até 160 kg",
+    description:
+      "Design sofisticado para varandas, bares, cafeterias e espaços gourmet. Tampo redondo em madeira maciça com base em cruz reforçada e duas banquetas altas com encosto anatômico e assento estofado.",
+    variants: [
+      { label: "Verniz Mel / Estofado Preto", colorHex: "#A4622A", image: "assets/images/products/p13.jpg" },
+    ],
+    gallery: [
+      "assets/images/products/p13.jpg",
+      "assets/images/products/p14.jpg",
+      "assets/images/products/p15.jpg",
+    ],
+  },
+  {
+    id: "conj-fixo-redonda-120-4c",
+    name: "Conjunto Fixo Premium Mesa X Redonda 120cm c/ 4 Cadeiras",
+    category: "linha-fixa",
+    categoryLabel: "Linha Fixa Premium",
+    price: 449.9,
+    oldPrice: 889.9,
+    badge: "Linha Premium",
+    featured: true,
+    material: "100% Madeira Maciça",
+    dimensions: "Mesa Redonda 120 × 80 cm",
+    capacity: "4 lugares confortáveis",
+    description:
+      "Elegância e resistência para sala de jantar ou estabelecimento de alto padrão. Tampo amplo de 120cm com base em X torneada e 4 cadeiras de encosto curvo anatômico em madeira maciça.",
+    variants: [
+      { label: "Verniz Mel Natural", colorHex: "#B57332", image: "assets/images/products/p16.jpg" },
+    ],
+    gallery: [
+      "assets/images/products/p16.jpg",
+      "assets/images/products/p17.jpg",
+      "assets/images/products/p18.jpg",
+    ],
+  },
+
+  // ==================== CONJUNTOS DOBRÁVEIS ====================
+  {
+    id: "conj-dobravel-70x70-4c",
+    name: "Conj. Mesa Dobrável 70x70 c/ 4 Cadeiras em Madeira Maciça",
+    category: "conjuntos-dobraveis",
+    categoryLabel: "Conjuntos Dobráveis",
+    price: 249.9,
+    oldPrice: null,
+    badge: "Mais Vendido",
+    featured: true,
+    material: "Madeira Maciça",
+    dimensions: "Mesa 70 × 70 cm + 4 Cadeiras",
+    capacity: "Dobrável e empilhável",
+    description:
+      "O clássico mais procurado para bares, churrasqueiras, eventos e varandas. Dobrável com trava firme, fácil de guardar e transportar, disponível nas cores Verniz e Preto.",
+    variants: [
+      { label: "Verniz Mel", colorHex: "#A0522D", image: "assets/images/products/p02.jpg" },
+      { label: "Preto Fosco", colorHex: "#1E1E1E", image: "assets/images/products/p07.jpg" },
+    ],
+    gallery: [
+      "assets/images/products/p02.jpg",
+      "assets/images/products/p07.jpg",
+    ],
+  },
+  {
+    id: "conj-promocional-70x70-4c",
+    name: "Conj. Promocional Mesa Dobrável 70x70 c/ 4 Cadeiras",
+    category: "conjuntos-dobraveis",
+    categoryLabel: "Conjuntos Dobráveis",
+    price: 200.0,
+    oldPrice: 249.9,
+    badge: "Promoção",
+    featured: true,
+    material: "Madeira Maciça",
+    dimensions: "Mesa 70 × 70 cm + 4 Cadeiras",
+    capacity: "Melhor custo-benefício",
+    description:
+      "Condição promocional direto de fábrica! Conjunto completo com mesa dobrável 70x70 e 4 cadeiras em madeira maciça com excelente durabilidade para uso residencial ou comercial.",
+    variants: [
+      { label: "Verniz Tradicional", colorHex: "#A0522D", image: "assets/images/products/p03.jpg" },
+    ],
+    gallery: ["assets/images/products/p03.jpg"],
+  },
+  {
+    id: "conj-dobravel-70x70-2c",
+    name: "Conj. Mesa Dobrável 70x70 c/ 2 Cadeiras em Madeira Maciça",
+    category: "conjuntos-dobraveis",
+    categoryLabel: "Conjuntos Dobráveis",
+    price: 179.9,
+    oldPrice: null,
+    badge: null,
+    featured: false,
+    material: "Madeira Maciça",
+    dimensions: "Mesa 70 × 70 cm + 2 Cadeiras",
+    capacity: "Compacto para 2 lugares",
+    description:
+      "Perfeito para sacadas, pequenos ambientes, cafeterias e mesas de casal. Praticidade total com sistema dobrável resistente em madeira maciça.",
+    variants: [
+      { label: "Verniz Mel", colorHex: "#A0522D", image: "assets/images/products/p06.jpg" },
+    ],
+    gallery: ["assets/images/products/p06.jpg"],
+  },
+  {
+    id: "conj-dobravel-120x70-6c",
+    name: "Conj. Mesa Dobrável 120x70 c/ 6 Cadeiras em Madeira Maciça",
+    category: "conjuntos-dobraveis",
+    categoryLabel: "Conjuntos Dobráveis",
+    price: 399.9,
+    oldPrice: null,
+    badge: "Família & Eventos",
+    featured: true,
+    material: "Madeira Maciça",
+    dimensions: "Mesa 120 × 70 cm + 6 Cadeiras",
+    capacity: "6 lugares amplos",
+    description:
+      "Mesa retangular espaçosa de 120x70cm acompanhada de 6 cadeiras dobráveis. Excelente para reuniões em família, áreas de churrasco e estabelecimentos com grande fluxo.",
+    variants: [
+      { label: "Verniz Mel", colorHex: "#A0522D", image: "assets/images/products/p10.jpg" },
+      { label: "Preto Fosco", colorHex: "#1E1E1E", image: "assets/images/products/p12.jpg" },
+    ],
+    gallery: [
+      "assets/images/products/p10.jpg",
+      "assets/images/products/p12.jpg",
+    ],
+  },
+  {
+    id: "conj-dobravel-120x70-4c",
+    name: "Conj. Mesa Dobrável 120x70 c/ 4 Cadeiras em Madeira Maciça",
+    category: "conjuntos-dobraveis",
+    categoryLabel: "Conjuntos Dobráveis",
+    price: 319.9,
+    oldPrice: null,
+    badge: null,
+    featured: false,
+    material: "Madeira Maciça",
+    dimensions: "Mesa 120 × 70 cm + 4 Cadeiras",
+    capacity: "4 lugares c/ tampo amplo",
+    description:
+      "Combina o conforto do tampo retangular 120x70cm com 4 cadeiras dobráveis em madeira maciça, oferecendo espaço de sobra para refeições e petiscos.",
+    variants: [
+      { label: "Verniz Mel", colorHex: "#A0522D", image: "assets/images/products/p11.jpg" },
+    ],
+    gallery: ["assets/images/products/p11.jpg"],
+  },
+  {
+    id: "conj-dobravel-bistro-2c",
+    name: "Conj. Mesa Dobrável Bistrô c/ 2 Cadeiras em Madeira Maciça",
+    category: "conjuntos-dobraveis",
+    categoryLabel: "Conjuntos Dobráveis",
+    price: 179.9,
+    oldPrice: null,
+    badge: "Charme Bistrô",
+    featured: false,
+    material: "Madeira Maciça",
+    dimensions: "Mesa Bistrô Redonda + 2 Cadeiras Altas",
+    capacity: "Dobrável e prático",
+    description:
+      "Conjunto bistrô dobrável completo com tampo redondo e 2 cadeiras altas dobráveis com apoio para os pés. Ideal para pubs, varandas e áreas externas.",
+    variants: [
+      { label: "Verniz Mel", colorHex: "#A0522D", image: "assets/images/products/p23.jpg" },
+      { label: "Preto Fosco", colorHex: "#1E1E1E", image: "assets/images/products/p28.jpg" },
+    ],
+    gallery: [
+      "assets/images/products/p23.jpg",
+      "assets/images/products/p28.jpg",
+    ],
+  },
+
+  // ==================== MESAS AVULSAS ====================
+  {
+    id: "mesa-dobravel-70x70",
+    name: "Mesa Dobrável 70x70 Madeira Maciça",
+    category: "mesas",
+    categoryLabel: "Mesas Avulsas",
+    price: 99.99,
+    oldPrice: null,
+    badge: null,
+    featured: false,
+    material: "Madeira Maciça",
+    dimensions: "70 × 70 cm",
+    capacity: "Sistema dobrável reforçado",
+    description:
+      "Mesa quadrada 70x70cm avulsa em madeira maciça com acabamento em verniz resistente. Prática para dobrar e armazenar ocupando mínimo espaço.",
+    variants: [
+      { label: "Verniz Mel", colorHex: "#A0522D", image: "assets/images/products/p01.jpg" },
+    ],
+    gallery: ["assets/images/products/p01.jpg"],
+  },
+  {
+    id: "mesa-dobravel-120x70",
+    name: "Mesa Dobrável 120x70 Madeira Maciça",
+    category: "mesas",
+    categoryLabel: "Mesas Avulsas",
+    price: 159.9,
+    oldPrice: null,
+    badge: null,
+    featured: false,
+    material: "Madeira Maciça",
+    dimensions: "120 × 70 cm",
+    capacity: "Até 6 pessoas",
+    description:
+      "Mesa retangular dobrável 120x70cm fabricada em madeira maciça selecionada. Disponível em Verniz Mel ou Preto Fosco.",
+    variants: [
+      { label: "Verniz Mel", colorHex: "#A0522D", image: "assets/images/products/p09.jpg" },
+      { label: "Preto Fosco", colorHex: "#1E1E1E", image: "assets/images/products/p08.jpg" },
+    ],
+    gallery: [
+      "assets/images/products/p09.jpg",
+      "assets/images/products/p08.jpg",
+    ],
+  },
+  {
+    id: "mesa-bistro-dobravel",
+    name: "Mesa Bistrô Dobrável Madeira Maciça",
+    category: "mesas",
+    categoryLabel: "Mesas Avulsas",
+    price: 99.9,
+    oldPrice: null,
+    badge: null,
+    featured: false,
+    material: "Madeira Maciça",
+    dimensions: "Tampo Redondo Alto Bistrô",
+    capacity: "Dobrável",
+    description:
+      "Mesa alta estilo bistrô com tampo redondo dobrável em madeira maciça. Combina estilo e praticidade para bares, eventos e áreas gourmet.",
+    variants: [
+      { label: "Verniz Mel", colorHex: "#A0522D", image: "assets/images/products/p24.jpg" },
+      { label: "Preto Fosco", colorHex: "#1E1E1E", image: "assets/images/products/p25.jpg" },
+    ],
+    gallery: [
+      "assets/images/products/p24.jpg",
+      "assets/images/products/p25.jpg",
+    ],
+  },
+
+  // ==================== CADEIRAS & BANQUETAS ====================
+  {
+    id: "cadeira-dobravel-70x70",
+    name: "Cadeira Dobrável Modelo 70x70 Madeira Maciça",
+    category: "cadeiras-banquetas",
+    categoryLabel: "Cadeiras & Banquetas",
+    price: 40.0,
+    oldPrice: null,
+    badge: "Avulsa",
+    featured: false,
+    material: "Madeira Maciça",
+    dimensions: "Altura padrão mesa 70x70",
+    capacity: "Reforçada e dobrável",
+    description:
+      "Cadeira dobrável ripada em madeira maciça, compatível com todas as mesas 70x70 e 120x70. Excelente para reposição ou ampliação de conjuntos.",
+    variants: [
+      { label: "Verniz Mel", colorHex: "#A0522D", image: "assets/images/products/p04.jpg" },
+      { label: "Preto Fosco", colorHex: "#1E1E1E", image: "assets/images/products/p05.jpg" },
+    ],
+    gallery: [
+      "assets/images/products/p04.jpg",
+      "assets/images/products/p05.jpg",
+    ],
+  },
+  {
+    id: "cadeira-dobravel-bistro",
+    name: "Cadeira Dobrável Modelo Bistrô Madeira Maciça",
+    category: "cadeiras-banquetas",
+    categoryLabel: "Cadeiras & Banquetas",
+    price: 40.0,
+    oldPrice: null,
+    badge: null,
+    featured: false,
+    material: "Madeira Maciça",
+    dimensions: "Altura alta p/ mesa bistrô",
+    capacity: "Com apoio para os pés",
+    description:
+      "Cadeira alta dobrável modelo bistrô em madeira maciça com apoio frontal para os pés. Disponível em Verniz Mel ou Preto Fosco.",
+    variants: [
+      { label: "Verniz Mel", colorHex: "#A0522D", image: "assets/images/products/p27.jpg" },
+      { label: "Preto Fosco", colorHex: "#1E1E1E", image: "assets/images/products/p26.jpg" },
+    ],
+    gallery: [
+      "assets/images/products/p27.jpg",
+      "assets/images/products/p26.jpg",
+    ],
+  },
+  {
+    id: "cadeira-fixa-italia-mel",
+    name: "Cadeira Fixa Itália de Madeira Maciça Mel",
+    category: "cadeiras-banquetas",
+    categoryLabel: "Cadeiras & Banquetas",
+    price: 150.0,
+    oldPrice: 349.83,
+    badge: "57% OFF",
+    featured: false,
+    material: "Madeira Maciça Mel",
+    dimensions: "Modelo Fixo Clássico Itália",
+    capacity: "Acabamento Premium",
+    description:
+      "Cadeira fixa modelo Itália em madeira maciça tom mel, com encosto anatômico elegante e estrutura firme de longa durabilidade.",
+    variants: [
+      { label: "Verniz Mel", colorHex: "#B57332", image: "assets/images/products/p39.jpg" },
+    ],
+    gallery: ["assets/images/products/p39.jpg"],
+  },
+  {
+    id: "cadeira-fixa-estofada-colonial",
+    name: "Cadeira Fixa Estofada Colonial Madeira Maciça",
+    category: "cadeiras-banquetas",
+    categoryLabel: "Cadeiras & Banquetas",
+    price: 110.0,
+    oldPrice: null,
+    badge: null,
+    featured: false,
+    material: "Madeira Maciça + Estofado",
+    dimensions: "Modelo Colonial Fixo",
+    capacity: "Conforto prolongado",
+    description:
+      "Cadeira fixa estilo colonial em madeira maciça com assento estofado confortável. Perfeita para salas de jantar, restaurantes e cafés.",
+    variants: [
+      { label: "Verniz / Estofado", colorHex: "#8B4513", image: "assets/images/products/p42.jpg" },
+    ],
+    gallery: ["assets/images/products/p42.jpg"],
+  },
+  {
+    id: "banqueta-fixa-redonda-verniz",
+    name: "Banqueta Fixa Redonda de Madeira – Verniz",
+    category: "cadeiras-banquetas",
+    categoryLabel: "Cadeiras & Banquetas",
+    price: 30.0,
+    oldPrice: 68.0,
+    badge: "Super Oferta",
+    featured: false,
+    material: "Madeira Maciça",
+    dimensions: "Assento Redondo Fixo",
+    capacity: "Leve e resistente",
+    description:
+      "Banqueta redonda fixa em madeira com acabamento em verniz. Versátil para bancadas, cozinhas, bares e varandas.",
+    variants: [
+      { label: "Verniz", colorHex: "#A4622A", image: "assets/images/products/p35.jpg" },
+    ],
+    gallery: ["assets/images/products/p35.jpg"],
+  },
+  {
+    id: "banqueta-palha-sem-encosto",
+    name: "Banqueta de Palha Sem Encosto Sem Pintura",
+    category: "cadeiras-banquetas",
+    categoryLabel: "Cadeiras & Banquetas",
+    price: 50.0,
+    oldPrice: 75.0,
+    badge: "Artesanal",
+    featured: false,
+    material: "Madeira Natural + Palha Trançada",
+    dimensions: "Sem encosto • Estilo Rústico",
+    capacity: "Trançado artesanal",
+    description:
+      "Banqueta rústica com assento em palha natural trançada e estrutura em madeira crua sem pintura. Charme artesanal para cozinhas e fazendas.",
+    variants: [
+      { label: "Natural / Palha", colorHex: "#D2B48C", image: "assets/images/products/p34.jpg" },
+    ],
+    gallery: ["assets/images/products/p34.jpg"],
+  },
+  {
+    id: "banqueta-encosto-anatomico-estofado",
+    name: "Banqueta Madeira Maciça Encosto Anatômico c/ Assento Estofado",
+    category: "cadeiras-banquetas",
+    categoryLabel: "Cadeiras & Banquetas",
+    price: 60.0,
+    oldPrice: 99.9,
+    badge: "40% OFF",
+    featured: false,
+    material: "Madeira Maciça + Estofado",
+    dimensions: "Com encosto curvo anatômico",
+    capacity: "Alto conforto",
+    description:
+      "Banqueta em madeira maciça com encosto anatômico em curva e assento estofado. Conforto e elegância para balcões e áreas gourmet.",
+    variants: [
+      { label: "Verniz / Estofado", colorHex: "#A0522D", image: "assets/images/products/p37.jpg" },
+    ],
+    gallery: ["assets/images/products/p37.jpg"],
+  },
+  {
+    id: "banqueta-retangular-verniz",
+    name: "Banqueta Madeira Maciça Retangular - Verniz",
+    category: "cadeiras-banquetas",
+    categoryLabel: "Cadeiras & Banquetas",
+    price: 90.0,
+    oldPrice: 172.9,
+    badge: "48% OFF",
+    featured: false,
+    material: "Madeira Maciça",
+    dimensions: "Assento Retangular",
+    capacity: "Estrutura robusta",
+    description:
+      "Banqueta retangular de madeira maciça com acabamento em verniz de alto brilho e travas reforçadas nos pés.",
+    variants: [
+      { label: "Verniz", colorHex: "#8B4513", image: "assets/images/products/p36.jpg" },
+    ],
+    gallery: ["assets/images/products/p36.jpg"],
+  },
+
+  // ==================== JARDIM & LAZER ====================
+  {
+    id: "banco-namoradeira-3-lugares",
+    name: "Banco de Jardim Namoradeira de Madeira 3 Lugares c/ Verniz",
+    category: "jardim-lazer",
+    categoryLabel: "Jardim & Lazer",
+    price: 550.0,
+    oldPrice: 658.17,
+    badge: "Área Externa",
+    featured: true,
+    material: "Madeira Maciça Envernizada",
+    dimensions: "3 Lugares",
+    capacity: "Ideal para jardins e varandas",
+    description:
+      "Banco namoradeira amplo de 3 lugares em madeira maciça com verniz protetor. Design clássico ripado com braços ergonômicos para máximo conforto ao ar livre.",
+    variants: [
+      { label: "Verniz Protetor", colorHex: "#9C5A25", image: "assets/images/products/p31.jpg" },
+    ],
+    gallery: ["assets/images/products/p31.jpg"],
+  },
+  {
+    id: "banco-namoradeira-2-lugares",
+    name: "Banco de Jardim Namoradeira de Madeira 2 Lugares c/ Verniz",
+    category: "jardim-lazer",
+    categoryLabel: "Jardim & Lazer",
+    price: 500.0,
+    oldPrice: 623.32,
+    badge: null,
+    featured: false,
+    material: "Madeira Maciça Envernizada",
+    dimensions: "2 Lugares",
+    capacity: "Varandas e jardins",
+    description:
+      "Banco de jardim namoradeira de 2 lugares em madeira maciça com acabamento em verniz. Robusto, acolhedor e atemporal.",
+    variants: [
+      { label: "Verniz Protetor", colorHex: "#9C5A25", image: "assets/images/products/p32.jpg" },
+    ],
+    gallery: ["assets/images/products/p32.jpg"],
+  },
+  {
+    id: "banco-namoradeira-1-lugar",
+    name: "Poltrona / Banco de Jardim Namoradeira 1 Lugar c/ Verniz",
+    category: "jardim-lazer",
+    categoryLabel: "Jardim & Lazer",
+    price: 300.0,
+    oldPrice: 471.2,
+    badge: "36% OFF",
+    featured: false,
+    material: "Madeira Maciça Envernizada",
+    dimensions: "1 Lugar (Poltrona)",
+    capacity: "Individual",
+    description:
+      "Poltrona individual linha namoradeira em madeira maciça envernizada. Combina perfeitamente com os bancos de 2 e 3 lugares para compor o conjunto completo do jardim.",
+    variants: [
+      { label: "Verniz Protetor", colorHex: "#9C5A25", image: "assets/images/products/p33.jpg" },
+    ],
+    gallery: ["assets/images/products/p33.jpg"],
+  },
+  {
+    id: "cadeira-balanco-madeira-verniz",
+    name: "Cadeira de Balanço de Madeira - Verniz",
+    category: "jardim-lazer",
+    categoryLabel: "Jardim & Lazer",
+    price: 450.0,
+    oldPrice: 637.37,
+    badge: "Clássico",
+    featured: false,
+    material: "Madeira Maciça Envernizada",
+    dimensions: "Balanço tradicional c/ braços",
+    capacity: "Relaxamento garantido",
+    description:
+      "Tradicional cadeira de balanço artesanal em madeira maciça com verniz. Balanço suave e estrutura altamente resistente para varandas e salas.",
+    variants: [
+      { label: "Verniz", colorHex: "#8B4513", image: "assets/images/products/p29.jpg" },
+    ],
+    gallery: ["assets/images/products/p29.jpg"],
+  },
+  {
+    id: "balanco-suspenso-madeira",
+    name: "Balanço Suspenso de Madeira",
+    category: "jardim-lazer",
+    categoryLabel: "Jardim & Lazer",
+    price: 250.0,
+    oldPrice: 380.87,
+    badge: "34% OFF",
+    featured: false,
+    material: "Madeira Maciça",
+    dimensions: "Suspenso p/ pergolado ou varanda",
+    capacity: "Fácil instalação",
+    description:
+      "Balanço suspenso em madeira maciça para pergolados, árvores e varandas. Une charme rústico e momentos de descanso.",
+    variants: [
+      { label: "Verniz Natural", colorHex: "#A4622A", image: "assets/images/products/p30.jpg" },
+    ],
+    gallery: ["assets/images/products/p30.jpg"],
+  },
+
+  // ==================== LINHA INFANTIL ====================
+  {
+    id: "cadeira-alimentacao-infantil-estofada",
+    name: "Cadeira de Alimentação Infantil Estofada",
+    category: "infantil",
+    categoryLabel: "Linha Infantil",
+    price: 49.9,
+    oldPrice: 89.9,
+    badge: "44% OFF",
+    featured: false,
+    material: "Madeira Maciça + Assento Estofado",
+    dimensions: "Altura ideal para mesa",
+    capacity: "Segura e fácil de limpar",
+    description:
+      "Cadeira alta de alimentação infantil em madeira maciça com assento estofado confortável. Ideal para residências e restaurantes kids-friendly.",
+    variants: [
+      { label: "Verniz / Estofado", colorHex: "#A4622A", image: "assets/images/products/p38.jpg" },
+    ],
+    gallery: ["assets/images/products/p38.jpg"],
+  },
+  {
+    id: "cadeira-alimentacao-infantil-palha",
+    name: "Cadeira de Alimentação Infantil Assento de Palha - Verniz",
+    category: "infantil",
+    categoryLabel: "Linha Infantil",
+    price: 39.99,
+    oldPrice: 59.99,
+    badge: null,
+    featured: false,
+    material: "Madeira Envernizada + Palha",
+    dimensions: "Altura alimentação infantil",
+    capacity: "Clássica e leve",
+    description:
+      "Cadeira de alimentação infantil tradicional em madeira envernizada com assento em palha trançada resistente.",
+    variants: [
+      { label: "Verniz / Palha", colorHex: "#C19A6B", image: "assets/images/products/p40.jpg" },
+    ],
+    gallery: ["assets/images/products/p40.jpg"],
+  },
+  {
+    id: "cadeira-alimentacao-infantil-protecao",
+    name: "Cadeira de Alimentação Infantil Com Proteção - Verniz",
+    category: "infantil",
+    categoryLabel: "Linha Infantil",
+    price: 39.99,
+    oldPrice: 59.99,
+    badge: "Com Trava",
+    featured: false,
+    material: "Madeira Maciça Envernizada",
+    dimensions: "Com barra de proteção frontal",
+    capacity: "Mais segurança",
+    description:
+      "Cadeira de alimentação infantil em madeira com barra frontal de proteção e acabamento em verniz liso.",
+    variants: [
+      { label: "Verniz", colorHex: "#A4622A", image: "assets/images/products/p41.jpg" },
+    ],
+    gallery: ["assets/images/products/p41.jpg"],
+  },
+
+  // ==================== PERSONALIZADOS ====================
+  {
+    id: "conj-personalizado-logo",
+    name: "Conjunto de Mesa e Cadeiras Personalizados com a Sua Logo",
+    category: "personalizados",
+    categoryLabel: "Personalizados",
+    price: 0,
+    oldPrice: null,
+    onRequest: true,
+    badge: "Sua Marca Aqui",
+    featured: true,
+    material: "Madeira Maciça + Gravação da Marca",
+    dimensions: "Sob medida p/ seu estabelecimento",
+    capacity: "Atacado & Varejo",
+    description:
+      "Destaque a sua marca! Personalizamos mesas e cadeiras dobráveis ou fixas com a logomarca do seu bar, restaurante, distribuidora ou evento. Solicite um orçamento exclusivo no WhatsApp.",
+    variants: [
+      { label: "Personalizado (Cor a definir)", colorHex: "#1C1917", image: "assets/images/products/p44.jpg" },
+    ],
+    gallery: [
+      "assets/images/products/p44.jpg",
+      "assets/images/products/p43.jpg",
+    ],
+  },
+];
