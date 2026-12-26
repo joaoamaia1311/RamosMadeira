@@ -237,16 +237,55 @@ async function blobWriteJson(pathname, payload) {
   await blobPut(pathname, JSON.stringify(payload), opts);
 }
 
+const ALL_DEFAULT_IDS = DEFAULT_PRODUCTS.map((p) => p.id);
+
 async function blobGetAllProducts() {
   const doc = await blobReadJson(BLOB_CATALOG_PATH);
   if (!doc || !doc.initialized || !Array.isArray(doc.products)) {
     const seeded = cloneSeedProducts();
     await blobWriteJson(BLOB_CATALOG_PATH, {
       initialized: true,
+      seededIds: ALL_DEFAULT_IDS,
       updatedAt: Date.now(),
       products: seeded,
     });
     return seeded;
+  }
+
+  // Auto-mescla novos itens adicionados ao catalog.js que ainda não foram sincronizados no banco
+  const prevSeeded = new Set(
+    Array.isArray(doc.seededIds) ? doc.seededIds : doc.products.map((p) => p.id)
+  );
+  const existingIds = new Set(doc.products.map((p) => p.id));
+  const newFactoryItems = DEFAULT_PRODUCTS.filter(
+    (p) => !prevSeeded.has(p.id) && !existingIds.has(p.id)
+  );
+
+  if (newFactoryItems.length > 0) {
+    const defaultOrderMap = new Map(DEFAULT_PRODUCTS.map((p, i) => [p.id, i]));
+    const merged = [
+      ...newFactoryItems.map((p) => ({
+        ...structuredClone(p),
+        _order: defaultOrderMap.get(p.id) ?? 0,
+        updatedAt: Date.now(),
+      })),
+      ...doc.products.map((p, idx) => ({
+        ...p,
+        _order: defaultOrderMap.has(p.id)
+          ? defaultOrderMap.get(p.id)
+          : (p._order ?? idx) + DEFAULT_PRODUCTS.length,
+      })),
+    ].sort((a, b) => (a._order ?? 999999) - (b._order ?? 999999));
+
+    const updatedSeeded = Array.from(new Set([...prevSeeded, ...ALL_DEFAULT_IDS]));
+    await blobWriteJson(BLOB_CATALOG_PATH, {
+      ...doc,
+      initialized: true,
+      seededIds: updatedSeeded,
+      updatedAt: Date.now(),
+      products: merged,
+    });
+    return merged;
   }
 
   return [...doc.products].sort((a, b) => (a._order ?? 999999) - (b._order ?? 999999));
@@ -260,12 +299,15 @@ async function blobReplaceAllProducts(products) {
   }));
   await blobWriteJson(BLOB_CATALOG_PATH, {
     initialized: true,
+    seededIds: ALL_DEFAULT_IDS,
     updatedAt: Date.now(),
     products: normalized,
   });
 }
 
 async function blobSaveProduct(product) {
+  const doc = await blobReadJson(BLOB_CATALOG_PATH);
+  const seededIds = Array.isArray(doc?.seededIds) ? doc.seededIds : ALL_DEFAULT_IDS;
   const list = await blobGetAllProducts();
   const idx = list.findIndex((p) => p.id === product.id);
   const existingOrder = idx >= 0 ? list[idx]._order : null;
@@ -284,6 +326,7 @@ async function blobSaveProduct(product) {
 
   await blobWriteJson(BLOB_CATALOG_PATH, {
     initialized: true,
+    seededIds,
     updatedAt: Date.now(),
     products: list,
   });
@@ -292,10 +335,15 @@ async function blobSaveProduct(product) {
 }
 
 async function blobDeleteProduct(productId) {
+  const doc = await blobReadJson(BLOB_CATALOG_PATH);
+  const seededIds = Array.from(
+    new Set([...(Array.isArray(doc?.seededIds) ? doc.seededIds : []), ...ALL_DEFAULT_IDS])
+  );
   const list = await blobGetAllProducts();
   const filtered = list.filter((p) => p.id !== productId);
   await blobWriteJson(BLOB_CATALOG_PATH, {
     initialized: true,
+    seededIds,
     updatedAt: Date.now(),
     products: filtered,
   });
