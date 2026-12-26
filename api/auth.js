@@ -9,7 +9,7 @@ import {
   getStorageConfig,
   getAdminCredentials,
   saveAdminCredentials,
-  hashPasswordServer,
+  verifyPasswordServer,
   createAdminToken,
   verifyAdminRequest,
   readJsonBody,
@@ -23,14 +23,16 @@ export default async function handler(req, res) {
     const cfg = getStorageConfig();
 
     if (req.method === "POST") {
-      const body = await readJsonBody(req);
+      const body = await readJsonBody(req, 16 * 1024);
       const username = String(body.username || "").trim().toLowerCase();
       const password = String(body.password || "");
 
       const creds = await getAdminCredentials();
-      const inputHash = hashPasswordServer(password);
+      const validUser = username && username === creds.username.toLowerCase();
+      const validPass = verifyPasswordServer(password, creds.passwordHash);
 
-      if (username !== creds.username.toLowerCase() || inputHash !== creds.passwordHash) {
+      if (!validUser || !validPass) {
+        await new Promise((r) => setTimeout(r, 400 + Math.floor(Math.random() * 150)));
         metric("admin.login", 1, { outcome: "invalid_credentials" });
         return res.status(401).json({ ok: false, error: "Usuário ou senha incorretos." });
       }
@@ -61,14 +63,14 @@ export default async function handler(req, res) {
         return res.status(401).json({ ok: false, error: "Sessão expirada. Faça login novamente." });
       }
 
-      const body = await readJsonBody(req);
+      const body = await readJsonBody(req, 16 * 1024);
       const newUsername = String(body.username || "").trim().toLowerCase();
       const newPassword = String(body.password || "");
 
-      if (!newUsername || newPassword.length < 4) {
+      if (!newUsername || newPassword.length < 6) {
         return res.status(400).json({
           ok: false,
-          error: "Informe um usuário válido e senha com no mínimo 4 caracteres.",
+          error: "Informe um usuário válido e senha com no mínimo 6 caracteres.",
         });
       }
 
@@ -88,9 +90,10 @@ export default async function handler(req, res) {
   } catch (err) {
     console.error("Erro em /api/auth:", err);
     metric("admin.login", 1, { outcome: "error" });
-    return res.status(500).json({
+    const status = err?.statusCode || 500;
+    return res.status(status).json({
       ok: false,
-      error: err.message || "Erro interno na autenticação.",
+      error: status === 413 ? err.message : "Erro interno na autenticação.",
     });
   } finally {
     metric("admin.auth_duration_ms", performance.now() - startedAt);

@@ -15,7 +15,7 @@ import { get as blobGet, put as blobPut } from "@vercel/blob";
 import { PRODUCTS as DEFAULT_PRODUCTS } from "../js/catalog.js";
 
 const DEFAULT_ADMIN_USER = (process.env.ADMIN_DEFAULT_USER || "ramos").trim().toLowerCase();
-const DEFAULT_ADMIN_PASS = process.env.ADMIN_DEFAULT_PASSWORD || "madeira231";
+const DEFAULT_ADMIN_PASS = process.env.ADMIN_DEFAULT_PASSWORD || "";
 
 const BLOB_CATALOG_PATH = "ramos/catalog-v1.json";
 const BLOB_CREDS_PATH = "ramos/admin-creds-v1.json";
@@ -27,10 +27,31 @@ const REDIS_META_CREDS_KEY = "ramos:catalog:admin_creds";
 // ==================== Utilitários de Criptografia e Body ====================
 
 export function hashPasswordServer(text) {
-  return crypto
+  const salt = crypto.randomBytes(16).toString("hex");
+  const derived = crypto.scryptSync(String(text), salt, 64).toString("hex");
+  return `scrypt$${salt}$${derived}`;
+}
+
+export function verifyPasswordServer(plainPassword, storedHash) {
+  if (!storedHash || typeof storedHash !== "string") return false;
+
+  if (storedHash.startsWith("scrypt$")) {
+    const parts = storedHash.split("$");
+    if (parts.length !== 3) return false;
+    const [, salt, expectedHex] = parts;
+    const derived = crypto.scryptSync(String(plainPassword), salt, 64);
+    const expected = Buffer.from(expectedHex, "hex");
+    return derived.length === expected.length && crypto.timingSafeEqual(derived, expected);
+  }
+
+  // Compatibilidade com hashes SHA-256 legados
+  const legacyHex = crypto
     .createHash("sha256")
-    .update(`ramos_salt_231::${text}`, "utf8")
+    .update(`ramos_salt_231::${plainPassword}`, "utf8")
     .digest("hex");
+  const a = Buffer.from(legacyHex, "utf8");
+  const b = Buffer.from(storedHash, "utf8");
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
 function getSigningSecret(passwordHash = "") {
@@ -40,8 +61,10 @@ function getSigningSecret(passwordHash = "") {
     process.env.UPSTASH_REDIS_REST_TOKEN ||
     process.env.KV_REST_API_TOKEN ||
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.SUPABASE_ANON_KEY ||
-    "ramos_local_dev_secret_231";
+    process.env.SUPABASE_ANON_KEY;
+  if (!baseSecret) {
+    throw new Error("Segredo do servidor (ADMIN_SECRET) não configurado.");
+  }
   return `${baseSecret}::${passwordHash}`;
 }
 
@@ -91,13 +114,28 @@ export async function verifyAdminRequest(req) {
   }
 }
 
-export async function readJsonBody(req) {
+export async function readJsonBody(req, maxBytes = 8 * 1024 * 1024) {
   if (req.body && typeof req.body === "object") return req.body;
-  if (typeof req.body === "string" && req.body.trim()) return JSON.parse(req.body);
+  if (typeof req.body === "string") {
+    if (Buffer.byteLength(req.body, "utf8") > maxBytes) {
+      const err = new Error("Payload excede o limite permitido.");
+      err.statusCode = 413;
+      throw err;
+    }
+    return req.body.trim() ? JSON.parse(req.body) : {};
+  }
 
   const chunks = [];
+  let total = 0;
   for await (const chunk of req) {
-    chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk);
+    const buf = typeof chunk === "string" ? Buffer.from(chunk) : chunk;
+    total += buf.length;
+    if (total > maxBytes) {
+      const err = new Error("Payload excede o limite permitido.");
+      err.statusCode = 413;
+      throw err;
+    }
+    chunks.push(buf);
   }
   const raw = Buffer.concat(chunks).toString("utf8").trim();
   return raw ? JSON.parse(raw) : {};
@@ -572,7 +610,9 @@ export async function getAdminCredentials() {
   const cfg = getStorageConfig();
   const fallback = {
     username: DEFAULT_ADMIN_USER,
-    passwordHash: hashPasswordServer(DEFAULT_ADMIN_PASS),
+    passwordHash: DEFAULT_ADMIN_PASS
+      ? crypto.createHash("sha256").update(`ramos_salt_231::${DEFAULT_ADMIN_PASS}`, "utf8").digest("hex")
+      : "",
   };
 
   if (!cfg.configured) return fallback;

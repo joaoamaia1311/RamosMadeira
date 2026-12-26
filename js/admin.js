@@ -572,6 +572,10 @@ export function initAdmin({ getProducts, onCatalogChanged, showToast }) {
     if (e.target === panelBackdrop) closeAdminPanel();
   });
 
+  document.getElementById("adminQuickSettingsBtn")?.addEventListener("click", () => {
+    switchAdminTab("settings");
+  });
+
   document.getElementById("adminLogoutBtn").addEventListener("click", () => {
     adminState.isAuthenticated = false;
     sessionStorage.removeItem(SESSION_KEY);

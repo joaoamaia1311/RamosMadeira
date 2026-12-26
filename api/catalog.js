@@ -99,9 +99,10 @@ export default async function handler(req, res) {
   } catch (err) {
     console.error("Erro em /api/catalog:", err);
     metric("catalog.mutation", 1, { outcome: "error", driver: cfg.driver });
-    return res.status(500).json({
+    const status = err?.statusCode || 500;
+    return res.status(status).json({
       ok: false,
-      error: err.message || "Erro interno ao acessar o banco do catálogo.",
+      error: status === 413 ? err.message : "Erro interno ao acessar o banco do catálogo.",
     });
   } finally {
     metric("catalog.duration_ms", performance.now() - startedAt, {

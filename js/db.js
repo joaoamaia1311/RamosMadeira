@@ -331,16 +331,11 @@ async function getStoredLocalCredentials() {
   } catch {
     // fallback
   }
-  const defaultHash = await hashPassword("madeira231");
-  return {
-    key: "admin_creds",
-    username: DEFAULT_ADMIN_USER,
-    passwordHash: defaultHash,
-  };
+  return null;
 }
 
 export async function verifyAdminLogin(username, password) {
-  // Tenta autenticar na API Serverless (gera token assinado para salvar na nuvem)
+  // Autentica na API Serverless (gera token assinado HMAC-SHA256 para salvar na nuvem)
   try {
     const data = await apiFetch("/api/auth", {
       method: "POST",
@@ -359,13 +354,14 @@ export async function verifyAdminLogin(username, password) {
       return true;
     }
   } catch (err) {
-    if (err.status === 401) {
+    if (err.status === 401 || err.status === 413) {
       return false;
     }
-    // Se a API não existir (ex: abrindo via Live Server estático), valida localmente
+    // Se a API não existir (ex: abrindo via Live Server estático local), valida credencial local se já definida
   }
 
   const creds = await getStoredLocalCredentials();
+  if (!creds) return false;
   const inputHash = await hashPassword(password);
   return (
     username.trim().toLowerCase() === creds.username.toLowerCase() &&
